@@ -1,11 +1,11 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ahmer Moon | Flutter & AI Developer</title>
-<meta name="description" content="Explore Ahmer Moon's Flutter apps, computer vision projects and experience building mobile and web software in Pakistan.">
-<meta property="og:title" content="Ahmer Moon | Flutter & AI Developer">
+<title>Ahmer Moon | Software Developer &amp; Machine Learning</title>
+<meta name="description" content="Explore Ahmer Moon's Flutter apps, machine learning projects and experience building mobile and web software in Pakistan.">
+<meta property="og:title" content="Ahmer Moon | Software Developer &amp; Machine Learning">
 <meta property="og:image" content="bg.png">
 <link rel="stylesheet" href="style.css">
 <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
@@ -29,12 +29,12 @@
 <section id="home">
 <canvas aria-hidden="true"></canvas>
 <div class="intro">
-<small class="status">Available for work</small>
+<small class="status">CS graduate · Available for work</small>
 <h1>Hi, I'm<br>Ahmer <span>Moon</span></h1>
-<h2>Flutter Developer <span>&amp;</span> AI Engineer</h2>
-<p>I build mobile apps that put computer vision to work, from the Flutter interface to the models behind it.</p>
+<h2>Software Developer <span>&amp;</span> ML Engineer</h2>
+<p>I build Flutter apps for mobile, web and Windows. My work ranges from managing exams across eight classes to analysing skin with four AI models.</p>
 <div class="actions"><a class="primary" href="#projects">View projects ↓</a><a href="https://drive.google.com/file/d/1iOYa-QRlNl3uQ_I8_jY4iuvP3RypoDMH/view?usp=sharing" target="_blank" rel="noopener">View résumé ↗</a></div>
-<div class="social"><a href="https://github.com/AhmerMoon" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/ahmer-moon-majid-3754b934a/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:ahmermoonmajid@gmail.com">Email ↗</a></div>
+<div class="social"><a href="https://github.com/AhmerMoon" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/ahmer-moon-majid-3754b934a/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ahmermoonmajid@gmail.com" target="_blank" rel="noopener">Email ↗</a></div>
 </div>
 <div class="art">
 <div class="orbit"></div><div class="orbit second"></div>
@@ -46,31 +46,52 @@
 </section>
 <section id="projects">
 <small>Portfolio</small><h2>Selected work<span>.</span></h2>
-<div class="feature">
+<div class="feature" id="skinalytics">
 <div class="phones"><img src="3.webp" alt="Skinalytics login" loading="lazy"><img src="5.webp" alt="Skinalytics onboarding" loading="lazy"></div>
-<div><small>Flutter / FastAPI / Computer vision</small>
+<div><small>Industry project · University final year project</small>
 <h3>Skinalytics</h3>
-<p>For Swiss skincare brand Regeneva, I connected a Flutter app to four AI models that classify skin type and score ten skin conditions.</p>
+<p>At Zara Technologies, I built Skinalytics for Swiss skincare brand Regeneva. I connected a Flutter app to four AI models that classify skin type and score ten skin conditions.</p>
 <details><summary>How the analysis works</summary><p>FastAPI routes images to a ResNet-50 classifier and three YOLOv8 detectors on a Modal T4 GPU. Signing in starts the GPU service early so users spend less time waiting for their first result.</p></details>
 <div class="actions"><a href="https://play.google.com/store/apps/details?id=com.skinalytics.app&pcampaignid=web_share" target="_blank" rel="noopener">Google Play ↗</a><a href="https://youtube.com/shorts/DAt0mzh2saU?si=mFyjiaCghsqWB7wO" target="_blank" rel="noopener">Watch demo ↗</a></div></div>
 </div>
-<div class="grid">
-<article>
-<small>Web</small>
-<h3>FG Academy Portal</h3>
-<p>Flutter and Supabase dashboards for attendance, test results and student records.</p>
+<article class="academy" id="academy">
+<div class="identity"><img src="academy.png" loading="lazy" alt="">
+<div><small>In daily use · Web / Android / Windows</small>
+<h3>FG Academy Portal</h3></div></div>
+<p>I joined FG Evening Coaching Classes as Assistant Exams. Every morning I printed eight attendance sheets, delivered one to each class and collected them again. After tests, I typed teachers’ handwritten marks into Excel. I built a Flutter and Supabase app that lets teachers finish both jobs in the classroom.</p>
+<div class="changes">
+<div><h4>Attendance without paper</h4><p>Teachers mark attendance and share a PNG directly with parents in the class group. That eliminated my daily collection round and the need to print attendance sheets.</p></div>
+<div><h4>Marks entered once</h4><p>Teachers enter award lists and test scores directly. The portal generates a clean PNG with green, yellow and red bands by percentage. Teachers can correct a mark without crossing out the old one on paper.</p></div>
+<div><h4>Tests ready for print</h4><p>Test files used to get mixed up in WhatsApp chats. Teachers now submit each paper with its test date. I can see what’s due and print the right paper in the right quantity, cutting waste and stationery costs.</p></div>
+</div>
+<details open><summary>Student records and Excel fee automation</summary>
+<p>The portal brings attendance archives, award history and student profiles together. Staff can track which subjects still need marks.</p>
+<p>I also automated the academy’s Excel fee workbook. Staff find a student and change Unpaid to Paid. Linked formulas update totals and collection percentages across sheets without a manual recount.</p></details>
 <a href="https://academy-portal-moon.vercel.app/" target="_blank" rel="noopener">Live site ↗</a>
+</article>
+<article class="bridge">
+<img src="bridge.png" loading="lazy" alt="">
+<small>Personal project · Flutter / Kotlin / Firebase / Web Push</small>
+<h3>SIM Bridge</h3>
+<p>My Android phone carries my SIMs, but I often have only my iPhone with me. I built SIM Bridge to see call alerts, browse call history and read SMS on my iPhone. I can reply from the conversation and choose which Android SIM sends the text. Call audio stays on Android.</p>
+</article>
+<div class="grid">
+<article><small>Laravel · PHP</small><h3>Inventory Management System</h3>
+<p>A web application for managing stock records with Laravel and Blade.</p>
+<a href="https://github.com/AhmerMoon/Inventory_Management_System" target="_blank" rel="noopener">GitHub ↗</a></article>
 </article>
 <article>
 <small>Flutter · Firebase</small>
 <h3>POF E-Services</h3>
-<p>An employee app for filing complaints and accessing pay slips.</p>
+<p>During my IT internship at Pakistan Ordnance Factories, I built a Flutter app for employee complaints and pay slips.</p>
+
 <a href="https://github.com/AhmerMoon/POF_E-Services_App/releases/tag/apk" target="_blank" rel="noopener">Get APK ↗</a>
 </article>
 <article>
 <small>Flutter · Firebase</small>
 <h3>Medicine Reminder</h3>
-<p>Medication schedules and alerts in one place.</p>
+<p>My first Flutter app, built for a university app development course to schedule medication reminders.</p>
+
 <a href="https://github.com/AhmerMoon/Medicine_Reminder_App" target="_blank" rel="noopener">GitHub ↗</a>
 </article>
 <article>
@@ -89,22 +110,68 @@
 <section id="services">
 <small>Skills &amp; services</small><h2>What I build<span>.</span></h2>
 <div id="tech" class="grid">
-<article><img src="flutter.svg" alt=""><h3>Mobile &amp; web apps</h3><p>Flutter, Dart, JavaScript, HTML, CSS</p></article>
-<article><img src="python.svg" alt=""><h3>Computer vision</h3><p>Python, YOLOv8, ResNet, FastAPI</p></article>
-<article><img src="firebase.svg" alt=""><h3>Cloud backends</h3><p>Firebase, Firestore, Modal, Docker</p></article>
-</div>
+<article><h3>Mobile &amp; web apps</h3><p>I build mobile, desktop and browser interfaces from a shared Flutter codebase.</p>
+<ul class="stack">
+<li><img src="flutter.svg" loading="lazy" alt="">Flutter</li>
+<li><img src="logos/dart.svg" loading="lazy" alt="">Dart</li>
+<li><img src="logos/kotlin.svg" loading="lazy" alt="">Kotlin</li>
+<li><img src="logos/javascript.svg" loading="lazy" alt="">JavaScript</li>
+<li><img src="logos/html5.svg" loading="lazy" alt="">HTML5</li>
+<li><img src="logos/css3.svg" loading="lazy" alt="">CSS3</li>
+</ul></article>
+<article><h3>Machine learning</h3><p>I integrate image analysis models and predict player performance from cricket data.</p>
+<ul class="stack">
+<li><img src="python.svg" loading="lazy" alt="">Python</li>
+<li><img src="logos/scikitlearn.svg" loading="lazy" alt="">scikit-learn</li>
+<li><img src="logos/pandas.svg" loading="lazy" alt="">Pandas</li>
+<li><img src="logos/numpy.svg" loading="lazy" alt="">NumPy</li>
+<li><img src="logos/opencv.svg" loading="lazy" alt="">OpenCV</li>
+<li><img src="logos/pytorch.svg" loading="lazy" alt="">PyTorch</li>
+<li><img src="logos/jupyter.svg" loading="lazy" alt="">Jupyter</li>
+</ul></article>
+<article><h3>Cloud &amp; backends</h3><p>I connect apps to authentication, databases, inference APIs and hosted demos.</p>
+<ul class="stack">
+<li><img src="firebase.svg" loading="lazy" alt="">Firebase</li>
+<li><img src="logos/supabase.svg" loading="lazy" alt="">Supabase</li>
+<li><img src="logos/fastapi.svg" loading="lazy" alt="">FastAPI</li>
+<li><img src="logos/modal.ico" loading="lazy" alt="">Modal</li>
+<li><img src="logos/vercel.svg" loading="lazy" alt="">Vercel</li>
+<li><img src="logos/streamlit.svg" loading="lazy" alt="">Streamlit</li>
+</ul></article>
+</div><h3 class="other">Other project tools</h3>
+<ul class="stack">
+<li><img src="logos/laravel.svg" loading="lazy" alt="">Laravel</li>
+<li><img src="logos/php.svg" loading="lazy" alt="">PHP</li>
+<li><img src="logos/java.svg" loading="lazy" alt="">Java</li>
+<li><img src="logos/csharp.svg" loading="lazy" alt="">C#</li>
+<li><img src="logos/git.svg" loading="lazy" alt="">Git</li></ul>
 </section>
 <section id="experience">
 <small>Background</small><h2>Experience &amp; education<span>.</span></h2>
+<article><img src="academy.png" loading="lazy" alt=""><small>Aug 2026 – Present</small>
+<h3>FG Evening Coaching Classes</h3>
+<strong>Assistant Exams · Software development &amp; automation</strong>
+<p>I manage exam operations and built the portal teachers use across eight classes. I moved attendance and marks entry to teachers, organised upcoming print jobs by date and automated fee calculations in Excel.</p>
+<a href="#academy">Explore the workflow ↗</a></article>
+<article><img src="zara.jpg" loading="lazy" alt=""><small>Sep 2025 – Jun 2026</small>
+<h3>Zara Technologies</h3><strong>Software Developer · Contract</strong>
+<p>On a one-year contract, I developed Skinalytics as both a commercial product and my final year project. I integrated the Flutter client with a FastAPI inference pipeline and started GPU warmup at login to reduce the wait for the first analysis.</p>
+<a href="#skinalytics">Explore Skinalytics ↗</a></article>
 <article><small>Aug – Sep 2025</small><h3>IT Intern · Pakistan Ordnance Factories</h3>
 <p>Built Flutter employee services with Firebase authentication, role-based access and real-time Firestore updates.</p><a href="https://drive.google.com/file/d/14SGkg5XGAk9VnkO-avQ6G9oANiwlSFxz/view?usp=sharing" target="_blank" rel="noopener">Internship certificate ↗</a></article>
-<article><small>2022 – 2026</small><h3>COMSATS University Islamabad</h3><p>BS Computer Science · CGPA 3.80</p></article>
-<details><summary>Beyond code · Two-time Rubik's Cube champion &amp; verified speedrunner</summary>
-<div class="social"><a href="https://drive.google.com/file/d/1ZRCv-fIhg29N13_mAv9RXnrnel8OEwee/view?usp=sharing" target="_blank" rel="noopener">Certificate 1 ↗</a><a href="https://drive.google.com/file/d/1mCq66f4bvYgklycpHs9arPz4bOTuVDtz/view?usp=sharing" target="_blank" rel="noopener">Certificate 2 ↗</a><a href="https://www.instagram.com/reel/DQ9lhthCNvc/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch solve ↗</a><a href="https://www.speedrun.com/goiwbf/runs/y8lpl91m" target="_blank" rel="noopener">Speedrun ↗</a></div></details>
+<article><small>2022 – 2026</small><h3>COMSATS University Islamabad, Wah Campus</h3><p>Graduated with a BS in Computer Science · CGPA 3.80</p></article>
+</section>
+<section id="beyond">
+<small>Beyond code</small><h2>2× Rubik’s Cube champion<span>.</span></h2>
+<p>Two certificates and a medal for two first-place finishes at COMSATS Student Week, Wah Campus.</p>
+<div class="awards"><a href="https://drive.google.com/file/d/1ZRCv-fIhg29N13_mAv9RXnrnel8OEwee/view?usp=sharing" target="_blank" rel="noopener"><img loading="lazy" src="cube0.jpg" alt="Rubik’s Cube winner certificate 1">Certificate 1 ↗</a><a href="https://drive.google.com/file/d/1mCq66f4bvYgklycpHs9arPz4bOTuVDtz/view?usp=sharing" target="_blank" rel="noopener"><img loading="lazy" src="cube1.jpg" alt="Rubik’s Cube winner certificate 2">Certificate 2 ↗</a></div><div class="social"><a href="https://www.instagram.com/reel/DQ9lhthCNvc/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch solve ↗</a><a href="https://www.speedrun.com/goiwbf/runs/y8lpl91m" target="_blank" rel="noopener">Verified speedrun ↗</a></div>
 </section>
 <section id="contact">
 <div><small>Contact</small><h2>Let's talk<span>.</span></h2>
 <a href="mailto:ahmermoonmajid@gmail.com">ahmermoonmajid@gmail.com</a>
+<div class="social"><button type="button" id="copy">Copy email</button>
+<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ahmermoonmajid@gmail.com" target="_blank" rel="noopener">Open Gmail ↗</a></div>
+<output id="copied" aria-live="polite"></output>
 <p>Wah Cantt, Pakistan</p>
 <div class="social"><a href="https://www.tiktok.com/@ahmer287" target="_blank" rel="noopener">TikTok ↗</a><a href="https://www.instagram.com/ahmermoon28/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.youtube.com/@moongamerz826" target="_blank" rel="noopener">YouTube ↗</a></div></div>
 <form>

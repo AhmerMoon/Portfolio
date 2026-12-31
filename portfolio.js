@@ -49,6 +49,22 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll('article,.feature,.intro,.art').forEach(item => observer.observe(item));
 }
 
+const address = document.querySelector('#contact a[href^="mailto:"]').textContent.trim();
+document.querySelector('#copy').onclick = async () => {
+  const feedback = document.querySelector('#copied');
+  try {
+    await navigator.clipboard.writeText(address);
+    feedback.textContent = 'Email copied.';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(document.querySelector('#contact a[href^="mailto:"]'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    feedback.textContent = 'Address selected. Use Copy on your device.';
+  }
+};
+
 const form = document.querySelector('form');
 form.onsubmit = async event => {
   event.preventDefault();
@@ -60,12 +76,23 @@ form.onsubmit = async event => {
     emailjs.init('oD1GfMfx9Sw4eKoHQ');
     await emailjs.send('service_ocl1s6w','template_552j313',{
       ...Object.fromEntries(new FormData(form)),
-      to_email:'ahmermoonmajid@gmail.com'
+      to_email: address
     });
     form.reset();
     status.textContent = 'Message sent. Thank you!';
   } catch {
-    status.textContent = 'Could not send. Please email ahmermoonmajid@gmail.com directly.';
+    const draft = new URL('https://mail.google.com/mail/');
+    draft.search = new URLSearchParams({
+      view: 'cm', fs: '1', to: address,
+      su: 'Portfolio enquiry from ' + form.elements.from_name.value,
+      body: form.elements.message.value + '\n\nReply to ' + form.elements.from_email.value
+    });
+    const retry = document.createElement('a');
+    retry.href = draft.href;
+    retry.target = '_blank';
+    retry.rel = 'noopener';
+    retry.textContent = 'Open draft in Gmail';
+    status.replaceChildren('Could not send. ', retry);
   } finally {
     button.disabled = false;
   }
