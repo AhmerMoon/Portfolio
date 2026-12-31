@@ -187,3 +187,17 @@ strong {margin-top:12px;color:#cbbbff}
  .reels a {font-size:13px}
  .reels strong {font-size:11px;left:3px;padding:3px 5px}
 }
+
+.portal-gallery {display:flex;justify-content:center;gap:4%;width:100%;padding:32px 4%;border-radius:20px;background:radial-gradient(ellipse,#426f87,#162b47);margin:14px 0}
+.portal-gallery a {width:29%;margin:0;text-align:center;font-size:15px;color:white;cursor:zoom-in}
+.portal-gallery img {display:block;width:100%;max-width:218px;height:auto;margin:0 auto 14px;border:5px solid #090b15;border-radius:12% / 6%;box-shadow:0 12px 24px #06122f66;transition:.25s}
+.portal-gallery a:hover img {transform:translateY(-5px)}
+#preview {border:none;padding:0;background:transparent;max-width:96vw;max-height:94dvh}
+#preview::backdrop {background:#060710ed}
+#preview img {display:block;width:auto;height:auto;max-height:93dvh;max-width:94vw;margin:0;border-radius:14px}
+#preview button {position:absolute;top:5px;right:5px;font-size:24px;line-height:1;background:#171527;color:white;padding:7px 11px}
+@media(max-width:650px){
+ .portal-gallery {padding:18px 3%;gap:3%}
+ .portal-gallery a {width:31%;font-size:12px;line-height:1.4}
+ .portal-gallery img {border-width:2px}
+}

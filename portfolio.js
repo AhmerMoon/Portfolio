@@ -125,3 +125,18 @@ for (let row = 0; row < 3; row++) {
   }
   cube.append(slice);
 }
+
+const preview = document.querySelector('#preview');
+const previewImage = preview.querySelector('img');
+for (const link of document.querySelectorAll('.portal-gallery a')) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    previewImage.src = link.href;
+    previewImage.alt = link.querySelector('img').alt;
+    preview.showModal();
+  });
+}
+preview.addEventListener('click', event => {
+  if (event.target !== previewImage) preview.close();
+});
