@@ -55,40 +55,41 @@
 <details><summary>How the analysis works</summary><p>FastAPI routes images to a ResNet-50 classifier and three YOLOv8 detectors on a Modal T4 GPU. Signing in starts the GPU service early so users spend less time waiting for their first result.</p></details>
 <div class="actions"><a href="https://play.google.com/store/apps/details?id=com.skinalytics.app&pcampaignid=web_share" target="_blank" rel="noopener">Google Play ↗</a><a href="https://youtube.com/shorts/DAt0mzh2saU?si=mFyjiaCghsqWB7wO" target="_blank" rel="noopener">Watch demo ↗</a></div></div>
 </div>
-<article class="academy" id="academy">
-<div class="identity"><img src="academy.png" loading="lazy" alt="">
-<div><small>In daily use · Web / Android / Windows</small>
-<h3>FG Academy Portal</h3></div></div>
-<p>I joined FG Evening Coaching Classes as Assistant Exams. Every morning I printed eight attendance sheets, delivered one to each class and collected them again. After tests, I typed teachers’ handwritten marks into Excel. I built a Flutter and Supabase app that lets teachers finish both jobs in the classroom.</p>
+<article class="academy feature" id="academy">
 <div class="portal-gallery">
   <a href="portal-attendance.jpg" aria-haspopup="dialog">
     <img src="portal-attendance.jpg" width="750" height="1624" loading="lazy" alt="Class attendance with demo data">
-    Class attendance &#x2922;
   </a>
   <a href="portal-results.jpg" aria-haspopup="dialog">
     <img src="portal-results.jpg" width="750" height="1624" loading="lazy" alt="Colour-coded marks with demo data">
-    Colour-coded marks &#x2922;
   </a>
   <a href="portal-printables.jpg" aria-haspopup="dialog">
     <img src="portal-printables.jpg" width="750" height="1624" loading="lazy" alt="Print queue with demo data">
-    Print queue &#x2922;
   </a>
+<small>Demo data · Tap to enlarge</small>
 </div>
-<small>Recreated app screens · Fictional student data</small>
-<dialog id="preview" aria-label="Academy Portal preview">
-  <button type="button" aria-label="Close preview">×</button>
-  <img alt="">
-</dialog>
+<div>
+<div class="identity"><img src="academy.png" loading="lazy" alt="">
+<div><small>In daily use · Web / Android / Windows</small>
+<h3>FG Academy Portal</h3></div></div>
+<p>My Flutter and Supabase app replaced eight daily attendance sheets at FG Evening Coaching Classes. Teachers now share attendance with parents and enter marks directly, saving me a second round of data entry in Excel.</p>
+<details><summary>Attendance, marks, printing and fees</summary>
 <div class="changes">
 <div><h4>Attendance without paper</h4><p>Teachers mark attendance and share a PNG directly with parents in the class group. That eliminated my daily collection round and the need to print attendance sheets.</p></div>
 <div><h4>Marks entered once</h4><p>Teachers enter award lists and test scores directly. The portal generates a clean PNG with green, yellow and red bands by percentage. Teachers can correct a mark without crossing out the old one on paper.</p></div>
 <div><h4>Tests ready for print</h4><p>Test files used to get mixed up in WhatsApp chats. Teachers now submit each paper with its test date. I can see what’s due and print the right paper in the right quantity, cutting waste and stationery costs.</p></div>
 </div>
-<details open><summary>Student records and Excel fee automation</summary>
+<h4>Student records and Excel fee automation</h4>
 <p>The portal brings attendance archives, award history and student profiles together. Staff can track which subjects still need marks.</p>
 <p>I also automated the academy’s Excel fee workbook. Staff find a student and change Unpaid to Paid. Linked formulas update totals and collection percentages across sheets without a manual recount.</p></details>
-<a href="https://academy-portal-moon.vercel.app/" target="_blank" rel="noopener">Live site ↗</a>
+<div class="actions"><a href="https://academy-portal-moon.vercel.app/" target="_blank" rel="noopener">Live site ↗</a></div>
+</div>
 </article>
+<dialog id="preview" aria-label="Academy Portal preview">
+  <button type="button" aria-label="Close preview">×</button>
+  <img alt="">
+</dialog>
+
 <article class="bridge">
 <img src="bridge.png" loading="lazy" alt="">
 <small>Personal project · Flutter / Kotlin / Firebase / Web Push</small>
