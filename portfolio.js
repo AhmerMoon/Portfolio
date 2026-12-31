@@ -97,3 +97,31 @@ form.onsubmit = async event => {
     button.disabled = false;
   }
 };
+
+// Each slice has four edges and two caps so the cube stays solid mid-turn.
+const cube = document.querySelector('.cube');
+const sides = ['#22ce80', '#f3414b', '#286bff', '#ff8225'];
+for (let row = 0; row < 3; row++) {
+  const slice = document.createElement('div');
+  slice.className = 'slice';
+  for (const [index, color] of sides.entries()) {
+    const edge = document.createElement('div');
+    edge.style.transform = 'rotateY(' + index * 90 + 'deg) translateZ(72px)';
+    for (let col = 0; col < 3; col++) {
+      const sticker = document.createElement('i');
+      sticker.style.backgroundColor = color;
+      edge.append(sticker);
+    }
+    slice.append(edge);
+  }
+  for (const angle of [90, -90]) {
+    const cap = document.createElement('div');
+    cap.className = 'cap';
+    cap.style.transform = 'rotateX(' + angle + 'deg) translateZ(24px)';
+    if (row === 0 && angle === 90 || row === 2 && angle === -90) {
+      for (let i = 0; i < 9; i++) cap.append(document.createElement('i'));
+    }
+    slice.append(cap);
+  }
+  cube.append(slice);
+}
