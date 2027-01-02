@@ -27,17 +27,98 @@ highlight();
 
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
-function stars() {
-  canvas.width = canvas.parentElement.clientWidth;
-  canvas.height = canvas.parentElement.clientHeight;
-  for (let i = 0; i < canvas.width / 3; i++) {
-    ctx.fillStyle = 'rgba(207,190,255,' + Math.random() * .7 + ')';
+const hero = canvas.parentElement;
+const motionButton = document.querySelector('#motion');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const pointer = {x: -1000, y: -1000};
+let paused = false;
+let visible = false;
+let frame;
+let nodes = [];
+let elapsed = 0;
+let lastTime = 0;
+
+function drawNetwork() {
+  const {width, height} = hero.getBoundingClientRect();
+  ctx.clearRect(0, 0, width, height);
+  for (const point of nodes) {
+    point.x = point.u * width + 16 * Math.cos(elapsed * 0.28 + point.phase);
+    point.y = point.v * height + 18 * Math.sin(elapsed * 0.32 + point.phase);
+    point.light = Math.max(0, 1 - Math.hypot(pointer.x - point.x, pointer.y - point.y) / 180);
+  }
+  const reach = Math.min(145, width * 0.26);
+  for (let i = 0; i < nodes.length; i++) {
+    const a = nodes[i];
+    for (let j = i + 1; j < nodes.length; j++) {
+      const b = nodes[j];
+      const distance = Math.hypot(a.x - b.x, a.y - b.y);
+      if (distance > reach) continue;
+      const glow = Math.max(a.light, b.light);
+      ctx.strokeStyle = glow > 0 ? '#76ebff' : '#ae92ff';
+      ctx.globalAlpha = (1 - distance / reach) * (0.26 + glow * 0.68);
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+    ctx.fillStyle = a.light ? '#81eeff' : '#c7adff';
+    ctx.globalAlpha = 0.62 + 0.22 * Math.sin(a.phase + elapsed);
     ctx.beginPath();
-    ctx.arc(Math.random()*canvas.width, Math.random()*canvas.height, Math.random()*1.4, 0, Math.PI*2);
+    ctx.arc(a.x, a.y, 1.5 + a.light * 2, 0, 2 * Math.PI);
     ctx.fill();
   }
 }
-new ResizeObserver(stars).observe(canvas.parentElement);
+
+function animate(time) {
+  if (time - lastTime >= 32) {
+    elapsed += Math.min(64, time - lastTime) / 1000;
+    lastTime = time;
+    drawNetwork();
+  }
+  frame = requestAnimationFrame(animate);
+}
+
+function syncMotion() {
+  cancelAnimationFrame(frame);
+  const still = paused || reducedMotion.matches;
+  document.body.classList.toggle('paused', still);
+  motionButton.hidden = reducedMotion.matches;
+  motionButton.title = paused ? 'Resume animation' : 'Pause animation';
+  motionButton.setAttribute('aria-label', motionButton.title);
+  motionButton.textContent = paused ? '▶' : 'Ⅱ';
+  if (visible && !still) frame = requestAnimationFrame(animate);
+}
+
+motionButton.onclick = () => {
+  paused = !paused;
+  syncMotion();
+};
+hero.addEventListener('pointermove', event => {
+  const bounds = canvas.getBoundingClientRect();
+  pointer.x = event.clientX - bounds.left;
+  pointer.y = event.clientY - bounds.top;
+});
+hero.addEventListener('pointerleave', () => {
+  pointer.x = pointer.y = -1000;
+});
+reducedMotion.addEventListener('change', syncMotion);
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  syncMotion();
+}).observe(hero);
+new ResizeObserver(([entry]) => {
+  const {width, height} = entry.target.getBoundingClientRect();
+  const scale = Math.min(2, devicePixelRatio);
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  const count = Math.min(130, Math.ceil(width * height / 5900));
+  nodes = Array.from({length: count}, () => ({
+    u: Math.random(), v: Math.random(), phase: Math.random() * Math.PI * 2
+  }));
+  drawNetwork();
+}).observe(hero);
+
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {

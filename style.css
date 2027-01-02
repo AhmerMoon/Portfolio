@@ -234,3 +234,55 @@ strong {margin-top:12px;color:#cbbbff}
  .reels {max-width:520px;justify-self:center;width:100%}
  .creator {margin-top:36px}
 }
+#home canvas {
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ mask-image:linear-gradient(110deg,#0002 10%,#0006 36%,black 68%);
+}
+.halo {
+ position:absolute;
+ inset:2%;
+ border-radius:50%;
+ background:conic-gradient(transparent 4%,#956aff 20%,transparent 39%,#51e9fd 63%,transparent 83%,#956aff);
+ mask-image:radial-gradient(closest-side,transparent 88%,black 90%,transparent 93%);
+ animation:spin 17s linear infinite;
+}
+#motion {
+ position:absolute;
+ bottom:14px;
+ right:2%;
+ width:40px;
+ height:40px;
+ padding:0;
+ color:#dcd5ff;
+ border-radius:50%;
+ z-index:1;
+}
+body.paused * {animation-play-state:paused!important}
+.pipeline[open] {padding:14px 0}
+.pipeline ol {list-style:none;margin:18px 0 0 6px;padding:0;border-left:1px solid #8365be}
+.pipeline li {position:relative;padding:0 0 16px 20px;font-size:15px;color:#c9c7dc}
+.pipeline li:last-child {padding-bottom:0}
+.pipeline li::before {
+ content:"";
+ position:absolute;
+ left:-5px;
+ top:6px;
+ width:9px;
+ height:9px;
+ border-radius:50%;
+ background:#ab8bfb;
+ box-shadow:0 0 12px #785ae0;
+ animation:signal 4.5s ease-in-out infinite;
+}
+.pipeline li:nth-child(2)::before {animation-delay:1.5s}
+.pipeline li:nth-child(3)::before {animation-delay:3s}
+.pipeline strong {display:block;margin:0 0 4px;color:#ece7ff}
+@keyframes signal {
+ 15% {background:#6cf5db;box-shadow:0 0 16px #6cf5db;transform:scale(1.35)}
+ 32% {transform:scale(1)}
+}
+@media(max-width:740px) {
+ #home canvas {mask-image:linear-gradient(#0002 30%,black 75%)}
+}

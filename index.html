@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ahmer Moon | Software Developer &amp; Machine Learning</title>
+<title>Ahmer Moon | Software Engineer | Flutter &amp; Applied AI</title>
 <meta name="description" content="Explore Ahmer Moon's Flutter apps, machine learning projects and experience building mobile and web software in Pakistan.">
-<meta property="og:title" content="Ahmer Moon | Software Developer &amp; Machine Learning">
-<meta property="og:image" content="bg.png">
+<meta property="og:title" content="Ahmer Moon | Software Engineer | Flutter &amp; Applied AI">
+<meta property="og:image" content="https://ahmer-moon-portfolio.vercel.app/bg.png">
 <link rel="stylesheet" href="style.css">
 <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script defer src="portfolio.js"></script>
@@ -28,15 +28,17 @@
 <main>
 <section id="home">
 <canvas aria-hidden="true"></canvas>
+<button id="motion" type="button" aria-label="Pause animation" title="Pause animation" hidden>Ⅱ</button>
 <div class="intro">
 <small class="status">CS graduate · Available for work</small>
 <h1>Hi, I'm<br>Ahmer <span>Moon</span></h1>
-<h2>Software Developer <span>&amp;</span> ML Engineer</h2>
-<p>I build Flutter apps for mobile, web and Windows. My work ranges from managing exams across eight classes to analysing skin with four AI models.</p>
-<div class="actions"><a class="primary" href="#projects">View projects ↓</a><a href="https://drive.google.com/file/d/1iOYa-QRlNl3uQ_I8_jY4iuvP3RypoDMH/view?usp=sharing" target="_blank" rel="noopener">View résumé ↗</a></div>
+<h2>Software Engineer <span>·</span> Flutter &amp; AI</h2>
+<p>I build Flutter apps and Python APIs. My work powers exam reporting across eight classes and skin analysis with four computer vision models.</p>
+<div class="actions"><a class="primary" href="#projects">View projects ↓</a><a href="Ahmer-Moon-Majid.pdf" target="_blank" rel="noopener">View résumé ↗</a></div>
 <div class="social"><a href="https://github.com/AhmerMoon" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/ahmer-moon-majid-3754b934a/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ahmermoonmajid@gmail.com" target="_blank" rel="noopener">Email ↗</a></div>
 </div>
 <div class="art">
+<div class="halo"></div>
 <div class="orbit"></div><div class="orbit second"></div>
 <img class="portrait" src="bg.png" alt="Ahmer Moon">
 <div class="tile"><img src="flutter.svg" alt="Flutter"></div>
@@ -52,7 +54,14 @@
 <div><small>Industry project · University final year project</small>
 <h3>Skinalytics</h3>
 <p>At Zara Technologies, I built Skinalytics for Swiss skincare brand Regeneva. I connected a Flutter app to four AI models that classify skin type and score ten skin conditions.</p>
-<details><summary>How the analysis works</summary><p>FastAPI routes images to a ResNet-50 classifier and three YOLOv8 detectors on a Modal T4 GPU. Signing in starts the GPU service early so users spend less time waiting for their first result.</p></details>
+<details class="pipeline">
+  <summary>Explore the AI pipeline</summary>
+  <ol>
+    <li><strong>Flutter → FastAPI</strong>Signing in starts a Modal T4 GPU while the user prepares a photo. This cut the initial wait from 10 seconds to 3.</li>
+    <li><strong>Computer vision</strong>ResNet-50 classifies skin type. Three YOLOv8 models detect and score ten skin conditions.</li>
+    <li><strong>Personalised report</strong>GPT-4o combines the scores with questionnaire responses to explain the results in the app.</li>
+  </ol>
+</details>
 <div class="actions"><a href="https://play.google.com/store/apps/details?id=com.skinalytics.app&pcampaignid=web_share" target="_blank" rel="noopener">Google Play ↗</a><a href="https://youtube.com/shorts/DAt0mzh2saU?si=mFyjiaCghsqWB7wO" target="_blank" rel="noopener">Watch demo ↗</a></div></div>
 </div>
 <article class="academy feature" id="academy">
@@ -83,7 +92,7 @@
 <h4>Student records and Excel fee automation</h4>
 <p>The portal brings attendance archives, award history and student profiles together. Staff can track which subjects still need marks.</p>
 <p>I also automated the academy’s Excel fee workbook. Staff find a student and change Unpaid to Paid. Linked formulas update totals and collection percentages across sheets without a manual recount.</p></details>
-<div class="actions"><a href="https://academy-portal-moon.vercel.app/" target="_blank" rel="noopener">Live site ↗</a></div>
+<div class="actions"><a href="https://academy-portal-moon.vercel.app/" target="_blank" rel="noopener">Live site ↗</a><a href="https://github.com/AhmerMoon/FG_Academy_Portal" target="_blank" rel="noopener">View source ↗</a></div>
 </div>
 </article>
 <dialog id="preview" aria-label="Academy Portal preview">
@@ -95,7 +104,8 @@
 <img src="bridge.png" loading="lazy" alt="">
 <small>Personal project · Flutter / Kotlin / Firebase / Web Push</small>
 <h3>SIM Bridge</h3>
-<p>My Android phone carries my SIMs, but I often have only my iPhone with me. I built SIM Bridge to see call alerts, browse call history and read SMS on my iPhone. I can reply from the conversation and choose which Android SIM sends the text. Call audio stays on Android.</p>
+<p>I built SIM Bridge to see call alerts, browse call history and read SMS on my iPhone. I can reply from the conversation and choose which Android SIM sends the text. Call audio stays on Android.</p>
+<a href="https://github.com/AhmerMoon/sim-bridge" target="_blank" rel="noopener">View source ↗</a>
 </article>
 <div class="grid">
 <article><small>Laravel · PHP</small><h3>Inventory Management System</h3>
